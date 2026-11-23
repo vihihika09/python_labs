@@ -1,7 +1,6 @@
 # ЛР7 — Поиск, сортировка и измерение времени
 ## Задание A: Модуль `src/lab07/search.py` с функциями поиска
 ### `linear_search(nums, x)`:
----
 Cложность алгоритма **_O(n)_**
 
 ```python 
@@ -17,9 +16,8 @@ def linear_search(nums, x):
             return i
     return -1
 ```
-
-### `binary_search(sorted_nums, x)`:
 ---
+### `binary_search(sorted_nums, x)`:
 Сложность алгоритма: **_O(log n)_** из-за **mid=(lo+hi)//2** уменьшается в двое на каждом шаге
 ```python 
 def binary_search(sorted_nums, x):
@@ -43,9 +41,8 @@ def binary_search(sorted_nums, x):
             return mid
     return -1
 ```
-
-### `two_sum_brute(nums, target)`:
 ---
+### `two_sum_brute(nums, target)`:
 Сложность алгоритма: **_O(n*n)_** из-за двух вложенных циклов
 ```python 
 def two_sum_brute(nums, target):
@@ -60,9 +57,8 @@ def two_sum_brute(nums, target):
                 return (i,j)
     return None
 ```
-
-### `two_sum_fast(nums, target)`:
 ---
+### `two_sum_fast(nums, target)`:
 Сложность алгоритма: **_O(n)_** 
 ```python 
 def two_sum_fast(nums, target):
@@ -81,7 +77,6 @@ def two_sum_fast(nums, target):
 ## Задание В: Модуль `src/lab07/search.py` с функциями поиска
 
 ### `bubble_sort(nums)`:
----
 Сложность алгоритма: **_O(n*n)_** при неотсортированном списке 
 ```python 
 def bubble_sort(nums):
@@ -98,9 +93,8 @@ def bubble_sort(nums):
                 pipl[j],pipl[j+1]=pipl[j+1],pipl[j]
     return pipl
 ```
-
-### `insertion_sort(nums)`:
 ---
+### `insertion_sort(nums)`:
 Сложность алгоритма: **_O(n*n)_** так как while вложен в цикл for
 ```python 
 def insertion_sort(nums):
@@ -116,9 +110,8 @@ def insertion_sort(nums):
         pipl[ind+1]=karta
     return pipl
 ```
-
-### `selection_sort(nums)`:
 ---
+### `selection_sort(nums)`:
 Сложность алгоритма: **_O(n*n)_** так как 2 вложенных цикла for
 ```python 
 def selection_sort(nums):
@@ -143,7 +136,6 @@ from src.lab7.search import linear_search,binary_search,two_sum_brute,two_sum_fa
 ```
 ---
 ### `check_sorting(fn, trials=100)`:
----
 Генерирует рандомные числа от -100 до 100 длиной от 0 до 50. Создает из низ список и сравнивает результаты работы эталона python sorted() с bubble_sort / insertion_sort / selection_sort
 ```python 
 def check_sorting(fn, trials=100):
@@ -156,9 +148,8 @@ def check_sorting(fn, trials=100):
         assert result == sorted(nums), f"{fn.__name__} ошиблась на {nums}: {result}"
         assert nums == original, f"{fn.__name__} изменила исходный список"
 ```
-
-### `check_search(trials=100):`
 ---
+### `check_search(trials=100):`
 Генерирует рандомные числа от -100 до 100 длиной от 0 до 50. Создает из низ список и сравнивает результаты работы эталона python list.index с linear_search(). Для binary_search() сортирует список отдельно, и так же сравнивает с list.index
 ```python 
 def check_search(trials=100):
@@ -197,9 +188,8 @@ def check_search(trials=100):
             assert binary_search(sort_nums, sort_nums[-1] + 1) == -1
     assert binary_search([], 5) == -1
 ```
-
-### `check_two_sum(trials=100):`
 ---
+### `check_two_sum(trials=100):`
 Генерирует target от -200 до 200 и рандомные числа от -100 до 100 длиной от 0 до 50. Создает из низ список и сравнивает результаты работы функций two_sum_brute() и two_sum_fast().
 ```python 
 def check_two_sum(trials=100):
@@ -250,6 +240,7 @@ import random
 from src.lab7.search import linear_search, binary_search,two_sum_brute,two_sum_fast
 from src.lab7.sorting import bubble_sort,insertion_sort,selection_sort
 ```
+---
 ### bench_sorts(n):
 Замеряет время sorted() и трёх моих сортировок на списках размером 1_000, 10_000 и 100_000 элементов. Для 100_000 элементов написанные сортировки не запускает (т.к. слишком долго) —> ">60".
 ```python
@@ -268,7 +259,7 @@ def bench_sorts(n):
             rows_sort.append(("sorting", n , fn.__name__,t))
     return rows_sort
 ```
-
+---
 ### `bench_search():`
 Генерирует числа для списка и target. Замеряет время sorted() для бинарной сортировки, linear_search() и binary_search() на списках размером 100_000 элементов.
 ```python
@@ -289,7 +280,7 @@ def bench_search():
     
     return rows_search
 ```
-
+---
 ### `bench_two_sum(n):`
 Генерирует числа для списка, и неповторяющиеся i и j. Замеряет время two_sum_brute() и two_sum_fast() на списках размером 1000 и 10000 элементов.
 ```python
@@ -306,7 +297,7 @@ def bench_two_sum(n):
     
     return rows
 ```
-
+---
 ### if __name__=='__main__':
 
 Собирает результаты всех бенчмарков, сохраняет их в CSV и печатает выровненную таблицу в терминал.
@@ -338,7 +329,7 @@ if __name__=='__main__':
 
 #### Данные в CSV
 ![](../../images/lab07/вывод_терминал.png)
-
+---
 ### Ответы на контрольные вопросы ЛР7
 - Разная скокрость замедления у пузырька и sorted() происходит из-за их разной сложности алгориитмов.
     - Пузырек O(n*n)-> время должно было вырасти ровно в 100 раз, но на практике время выросло более чем в 300 раз из-за одиночного замера (number=1), который на 32 секундах захватил фоновую нагрузку системы. 
