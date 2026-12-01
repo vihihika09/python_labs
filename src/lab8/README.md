@@ -19,7 +19,7 @@ STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 ```
 ---
 
-### `validate_student(rec: dict) -> None`:
+### Функция `validate_student(rec: dict) -> None`:
 1. Проверяет, что переданный объект является словарём  
 2. Содержит строго ключи из `STUDENT_FIELDS` (без пропусков и лишних полей)  
 3. Строки fio и group не пустые после **.strip()**  
