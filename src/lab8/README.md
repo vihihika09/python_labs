@@ -283,9 +283,9 @@ if __name__=='__main__':
 ```
 #### Результат запуска в терминале функций модуля models
 ![](../../images/lab08/models.png)
-
+---  
 #### Результат запуска в терминале **students_from_json**
 ![](../../images/lab08/students_from_json.png)
-
+---
 #### Ошибки запуска **students_from_json** с данными из битого файла **students_bad.json**
 ![](../../images/lab08/ошибки.png)
