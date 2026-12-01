@@ -45,7 +45,7 @@ def two_sum_brute(nums, target):
     for i in range(len(nums)-1):
         for j in range(i+1,len(nums)):
             if nums[i]+nums[j]==target:
-                return (i,j)
+                return i,j
     return None
 
  
@@ -57,7 +57,7 @@ def two_sum_fast(nums, target):
         nedostatok=target-num
         if nedostatok in slovar:
             return slovar[nedostatok],i
-        slovar[num]=i
+        slovar[num]=i   # кладем число и его индекс которому пока не нашлось пары 
     return None
 
 if __name__=="__main__":

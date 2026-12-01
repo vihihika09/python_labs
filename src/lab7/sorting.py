@@ -29,7 +29,7 @@ def insertion_sort(nums):
  
  
 def selection_sort(nums):
-    """Тот же контракт, что у bubble_sort."""
+    """Новый список, отсортированный по возрастанию. Исходный не меняется."""
     pipl=nums.copy()
     
     for grani in range(len(pipl)-1):
