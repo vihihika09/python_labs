@@ -73,10 +73,12 @@ def add_student(path, student):
 python -m src.lab9.cli_students add --fio "Иванов Иван Иванович" --birthdate 2007-10-10 --group БИВТ-26-6-1 --gpa 4.3
 ```
 ![](../../images/lab9/add.png)
+---
 ```python
 python -m src.lab9.cli_students add --fio "Петрова Анна Сергеевна" --birthdate 2006-05-20 --group БИВТ-26-6-2 --gpa 4.9
 ```
 ![](../../images/lab9/add2.png)
+---
 ```python
 python -m src.lab9.cli_students add --fio "Ошибочный Студент" --birthdate 2007-01-01 --group БИВТ-26-6-1 --gpa 7.5
 ```
@@ -105,6 +107,7 @@ def list_students(path, sort_by=None) -> list[dict]:
 python -m src.lab9.cli_students list
 ```
 ![](../../images/lab9/list.png)
+---
 ```python
 python -m src.lab9.cli_students list --sort gpa
 ```
@@ -162,6 +165,7 @@ def update_student(path, fio, **fields) -> bool:
 python -m src.lab9.cli_students update --fio "Сидоров Максим" --gpa 4.5
 ```
 ![](../../images/lab9/not_find.png)
+---
 
 ```python
 python -m src.lab9.cli_students update --fio "Иванов Иван Иванович" --group БИВТ-26-6-2 --gpa 4.8
