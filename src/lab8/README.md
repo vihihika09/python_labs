@@ -138,8 +138,13 @@ def student_from_dict(d: dict) -> dict:
             raise ValueError(f"В словаре не хватает обязательного поля: {k}")
         rec[k] = d[k]
     
-    if isinstance(rec['gpa'],int) and not isinstance(rec['gpa'],bool):
-        rec['gpa']=float(rec['gpa'])
+    if isinstance(rec["gpa"], str):
+        try:
+            rec["gpa"] = float(rec["gpa"].strip())
+        except ValueError:
+            raise ValueError("некорректное числовое значение gpa")
+    elif isinstance(rec["gpa"], int) and not isinstance(rec["gpa"], bool):
+        rec["gpa"] = float(rec["gpa"])
         
     validate_student(rec)
     return rec
